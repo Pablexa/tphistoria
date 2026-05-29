@@ -13,12 +13,13 @@ const httpServer = createServer(app);
 const distPath = path.join(__dirname, 'dist');
 app.use(express.static(distPath));
 
-// /jugar → game.html (igual que TpGramsci)
+// /jugar → game.html
 app.get('/jugar', (req, res) => res.sendFile(path.join(distPath, 'game.html')));
 app.get('/jugar/', (req, res) => res.sendFile(path.join(distPath, 'game.html')));
 
-// Fallback → index.html (pantalla de inicio)
-app.get('*', (req, res) => {
+// Fallback → index.html
+// Usar app.use en lugar de app.get('*') — Express v5 no acepta wildcard '*'
+app.use((req, res) => {
     res.sendFile(path.join(distPath, 'index.html'));
 });
 
@@ -26,5 +27,5 @@ setupGameBackend(httpServer);
 
 const PORT = process.env.PORT || 3000;
 httpServer.listen(PORT, () => {
-    console.log(`Servidor corriendo en el puerto ${PORT}`);
+    console.log(`✅ Servidor corriendo en el puerto ${PORT}`);
 });

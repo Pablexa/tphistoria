@@ -2,12 +2,18 @@ import { Server } from 'socket.io';
 import fs from 'fs';
 import path from 'path';
 
-const questionsPath = path.resolve('public/questions.json');
+// En dev → public/questions.json | En prod → dist/questions.json (Vite copia public/ a dist/)
+const isDev = !process.env.NODE_ENV || process.env.NODE_ENV === 'development';
+const questionsPath = isDev
+  ? path.resolve('public/questions.json')
+  : path.resolve('dist/questions.json');
+
 let questionsDB = [];
 try {
   questionsDB = JSON.parse(fs.readFileSync(questionsPath, 'utf-8'));
+  console.log(`✅ questions.json cargado desde: ${questionsPath}`);
 } catch (e) {
-  console.error("No se pudo cargar questions.json", e);
+  console.error(`❌ No se pudo cargar questions.json desde: ${questionsPath}`, e.message);
 }
 
 const rooms = new Map();
