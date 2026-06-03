@@ -156,11 +156,12 @@ function hostQuestion() {
     
     let optionsHtml = '';
     if (currentQuestionData.tipo === 'imagen') {
-        optionsHtml = `
-            <div style="grid-column: span 2; text-align: center; color: var(--primary-light); font-size: 1.5rem; margin-bottom: 1rem;">
-                Las opciones (imágenes) aparecen en los dispositivos de los jugadores.
+        optionsHtml = currentQuestionData.options.map((opt, i) => `
+            <div class="answer-box color-${i}" style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; position:relative;">
+                <div style="position:absolute; top:15px; left:15px; background:rgba(0,0,0,0.8); padding:5px 15px; border-radius:8px; z-index:2; font-size:1.8rem;">${['▲','◆','●','■'][i]}</div>
+                <img src="${opt}" style="width:100%; height:250px; object-fit:cover;" />
             </div>
-        `;
+        `).join('');
     } else {
         optionsHtml = `
             <div class="answer-box color-0">▲ ${currentQuestionData.options[0]}</div>
@@ -192,8 +193,9 @@ function hostReveal() {
     let optionsHtml = '';
     if (currentQuestionData.tipo === 'imagen') {
         optionsHtml = currentQuestionData.options.map((opt, i) => `
-            <div class="answer-box color-${i} ${i !== currentRevealData.correctIndex ? 'dimmed' : ''}" style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center;">
-                <img src="${opt}" style="width:100%; height:150px; object-fit:cover;" />
+            <div class="answer-box color-${i} ${i !== currentRevealData.correctIndex ? 'dimmed' : ''}" style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; position:relative;">
+                <div style="position:absolute; top:15px; left:15px; background:rgba(0,0,0,0.8); padding:5px 15px; border-radius:8px; z-index:2; font-size:1.8rem;">${['▲','◆','●','■'][i]}</div>
+                <img src="${opt}" style="width:100%; height:250px; object-fit:cover;" />
             </div>
         `).join('');
     } else {
@@ -367,8 +369,8 @@ function mobJoin() {
       <div class="mobile-container slide-up">
         <div class="mobile-form box-glass p-3">
             <h2 class="text-center" style="color:var(--primary)">Unirse al Juego</h2>
-            <input type="text" id="j-code" class="mobile-input" placeholder="PIN de la Sala" style="text-transform:uppercase; text-align:center; font-weight:bold; letter-spacing:3px;" maxlength="5">
-            <input type="text" id="j-name" class="mobile-input" placeholder="Tu Nombre" maxlength="15">
+            <input type="text" id="j-code" class="mobile-input" placeholder="PIN de la Sala" style="text-transform:uppercase; text-align:center; font-weight:bold; letter-spacing:3px;" maxlength="5" oninput="checkJoinFields()">
+            <input type="text" id="j-name" class="mobile-input" placeholder="Tu Nombre" maxlength="15" oninput="checkJoinFields()">
             <select id="j-avatar" class="mobile-select">
                 <option value="🦊">🦊 Zorro</option>
                 <option value="🦁">🦁 León</option>
@@ -389,10 +391,21 @@ function mobJoin() {
                 <option value="5">Imperio Ruso</option>
                 <option value="6">Imperio Otomano</option>
             </select>
-            <button class="btn-primary" onclick="joinRoom()" style="margin-top:1rem;">Entrar</button>
+            <button class="btn-primary" id="btn-entrar" onclick="joinRoom()" style="margin-top:1rem; transition: all 0.3s;">Entrar</button>
         </div>
       </div>
     `;
+}
+
+window.checkJoinFields = () => {
+    const code = document.getElementById('j-code').value.trim();
+    const name = document.getElementById('j-name').value.trim();
+    const btn = document.getElementById('btn-entrar');
+    if (code.length === 5 && name.length > 0) {
+        btn.classList.add('ready-glow');
+    } else {
+        btn.classList.remove('ready-glow');
+    }
 }
 
 function mobWait(msg) {
