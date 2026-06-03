@@ -11,7 +11,7 @@ let timerLeft = 0;
 let localPlayer = null; 
 
 let storedSession = null;
-try { storedSession = JSON.parse(sessionStorage.getItem('gramsci_session')); } catch(e){}
+try { storedSession = JSON.parse(sessionStorage.getItem('historia_session')); } catch(e){}
 
 if (!socket) {
     app.innerHTML = '<h1 style="color:white;text-align:center;margin-top:50px;">Error: Servidor no conectado.</h1>';
@@ -22,7 +22,7 @@ if (!socket) {
                 localPlayer = res.player;
                 render();
             } else {
-                sessionStorage.removeItem('gramsci_session');
+                sessionStorage.removeItem('historia_session');
                 render();
             }
         });
@@ -66,7 +66,7 @@ if (!socket) {
     });
 
     socket.on('roomClosed', () => {
-        sessionStorage.removeItem('gramsci_session');
+        sessionStorage.removeItem('historia_session');
         alert("La sala ha sido cerrada.");
         window.location.href = '/';
     });
@@ -119,7 +119,7 @@ function hostLobby() {
     app.innerHTML = `
       <div class="host-container slide-up">
         <div class="top-bar">
-            <h2>Guerra de Posiciones</h2>
+            <h2>La Gran Guerra</h2>
             <div class="badge speaker-badge" style="margin:0; font-size:1.5rem;">Jugadores: ${playerCount}</div>
         </div>
         <div class="room-pin-text">PIN DE LA SALA</div>
@@ -153,15 +153,29 @@ function hostPrepare() {
 
 function hostQuestion() {
     if (!currentQuestionData || !currentQuestionData.options) return;
+    
+    let optionsHtml = '';
+    if (currentQuestionData.tipo === 'imagen') {
+        optionsHtml = `
+            <div style="grid-column: span 2; text-align: center; color: var(--primary-light); font-size: 1.5rem; margin-bottom: 1rem;">
+                Las opciones (imágenes) aparecen en los dispositivos de los jugadores.
+            </div>
+        `;
+    } else {
+        optionsHtml = `
+            <div class="answer-box color-0">▲ ${currentQuestionData.options[0]}</div>
+            <div class="answer-box color-1">◆ ${currentQuestionData.options[1]}</div>
+            <div class="answer-box color-2">● ${currentQuestionData.options[2]}</div>
+            <div class="answer-box color-3">■ ${currentQuestionData.options[3]}</div>
+        `;
+    }
+
     app.innerHTML = `
       <div class="host-container">
         <h1 class="question-title">${currentQuestionData.text}</h1>
         <div class="host-timer" id="host-timer-num">${timerLeft}</div>
         <div class="answer-grid">
-            <div class="answer-box color-0">▲ ${currentQuestionData.options[0]}</div>
-            <div class="answer-box color-1">◆ ${currentQuestionData.options[1]}</div>
-            <div class="answer-box color-2">● ${currentQuestionData.options[2]}</div>
-            <div class="answer-box color-3">■ ${currentQuestionData.options[3]}</div>
+            ${optionsHtml}
         </div>
       </div>
     `;
@@ -175,6 +189,21 @@ function hostReveal() {
     const correctCount = players.filter(p => p.currentAnswer === currentRevealData.correctIndex).length;
     const totalAnswered = players.filter(p => p.currentAnswer !== null).length;
     
+    let optionsHtml = '';
+    if (currentQuestionData.tipo === 'imagen') {
+        optionsHtml = currentQuestionData.options.map((opt, i) => `
+            <div class="answer-box color-${i} ${i !== currentRevealData.correctIndex ? 'dimmed' : ''}" style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center;">
+                <img src="${opt}" style="width:100%; height:150px; object-fit:cover;" />
+            </div>
+        `).join('');
+    } else {
+        optionsHtml = currentQuestionData.options.map((opt, i) => `
+            <div class="answer-box color-${i} ${i !== currentRevealData.correctIndex ? 'dimmed' : ''}">
+                ${['▲','◆','●','■'][i]} ${opt}
+            </div>
+        `).join('');
+    }
+
     app.innerHTML = `
       <div class="host-container slide-up">
         <h1 class="question-title">${currentQuestionData.text}</h1>
@@ -182,11 +211,7 @@ function hostReveal() {
             <div class="badge speaker-badge">✅ ${correctCount}/${totalAnswered} acertaron</div>
         </div>
         <div class="answer-grid">
-            ${currentQuestionData.options.map((opt, i) => `
-                <div class="answer-box color-${i} ${i !== currentRevealData.correctIndex ? 'dimmed' : ''}">
-                    ${['▲','◆','●','■'][i]} ${opt}
-                </div>
-            `).join('')}
+            ${optionsHtml}
         </div>
         <div class="box-glass p-3 explain-box" style="max-width:1000px; margin: 0 auto; text-align:center; cursor:pointer;" onclick="expandExplanation()">
             <h3>Explicación Teórica <span style="font-size:0.8rem; color:var(--text-muted);">(click para expandir)</span></h3>
@@ -256,7 +281,7 @@ function hostPhase2() {
     app.innerHTML = `
       <div class="host-container slide-up" style="justify-content:center; align-items:center;">
         <h1 class="room-code-huge" style="font-size:4rem; color:#d89e00;">CRISIS Y RESOLUCIÓN FINAL</h1>
-        <p style="font-size:2rem; margin-top:2rem;color:white;text-align:center;">Sólo han sobrevivido los máximos exponentes de cada bloque.</p>
+        <p style="font-size:2rem; margin-top:2rem;color:white;text-align:center;">Sólo han sobrevivido las potencias líderes de cada imperio.</p>
         <p style="font-size:1.5rem; color:var(--text-muted); margin-top:1rem;">Prepárense para la última fase...</p>
       </div>
     `;
@@ -274,12 +299,12 @@ function hostEnd() {
 
     app.innerHTML = `
       <div class="host-container slide-up" style="justify-content:center; align-items:center;">
-        <h2 class="section-title">La Disputa por la Hegemonía ha finalizado</h2>
+        <h2 class="section-title">La Gran Guerra ha finalizado</h2>
         ${top ? `
             <div class="box-glass text-center" style="padding: 3rem; margin-top:2rem; border-color:var(--primary);">
                 <div style="font-size:5rem;">🏆</div>
                 <h1 style="font-size:3rem; margin: 1rem 0;">${top.avatar} ${top.name}</h1>
-                <p style="font-size:1.5rem; color:var(--text-muted);">Consenso absoluto con ${top.score} Puntos</p>
+                <p style="font-size:1.5rem; color:var(--text-muted);">Victoria absoluta con ${top.score} Puntos</p>
             </div>
             ${podium.length > 1 ? `
             <div style="display:flex; gap:1rem; margin-top:2rem; justify-content:center; flex-wrap:wrap;">
@@ -294,7 +319,7 @@ function hostEnd() {
             ` : ''}
         ` : `
             <div class="box-glass text-center" style="padding: 4rem; margin-top:2rem;">
-                <h1 style="font-size:2rem;">Nadie logró evitar la Crisis.</h1>
+                <h1 style="font-size:2rem;">Ningún imperio logró la victoria.</h1>
             </div>
         `}
       </div>
@@ -319,7 +344,7 @@ function renderPlayer() {
     if (!localPlayer) return mobJoin();
     
     if (localPlayer.isEliminated && currentRoom && currentRoom.state !== 'END') {
-        app.innerHTML = `<div class="mobile-container"><div class="result-screen lose"><h1>💀 Crisis Absoluta</h1><p>Has sido eliminado de la carrera hegemónica final.</p><p style="margin-top:1rem; color:var(--text-muted);">Observa la pantalla principal.</p></div></div>`;
+        app.innerHTML = `<div class="mobile-container"><div class="result-screen lose"><h1>💀 Tratado de Paz forzado</h1><p>Tu imperio ha sido vencido y quedaste fuera de la fase final.</p><p style="margin-top:1rem; color:var(--text-muted);">Observa la pantalla principal.</p></div></div>`;
         return;
     }
 
@@ -357,12 +382,12 @@ function mobJoin() {
                 <option value="⚡">⚡ Rayo</option>
             </select>
             <select id="j-group" class="mobile-select">
-                <option value="1">Bloque Histórico</option>
-                <option value="2">Sociedad Civil</option>
-                <option value="3">Sociedad Política</option>
-                <option value="4">Intelectuales Orgánicos</option>
-                <option value="5">Hegemonía</option>
-                <option value="6">Subalternos</option>
+                <option value="1">Reino Unido</option>
+                <option value="2">Imperio Alemán</option>
+                <option value="3">Francia</option>
+                <option value="4">Imperio Austro-Húngaro</option>
+                <option value="5">Imperio Ruso</option>
+                <option value="6">Imperio Otomano</option>
             </select>
             <button class="btn-primary" onclick="joinRoom()" style="margin-top:1rem;">Entrar</button>
         </div>
@@ -406,6 +431,20 @@ function mobQuestion() {
 
     let m = localPlayer.fiftyFiftyMask || [];
 
+    let btnHtml = '';
+    if (currentQuestionData.tipo === 'imagen' && currentQuestionData.options) {
+        btnHtml = [0,1,2,3].map(i => `
+            <button class="mobile-answer-btn color-${i} ${m.includes(i) ? 'erased' : ''}" onclick="submitAnswer(${i})" ${m.includes(i) ? 'disabled' : ''} style="padding:0; overflow:hidden; position:relative;">
+                <img src="${currentQuestionData.options[i]}" style="width:100%; height:100%; object-fit:cover;" />
+                <div style="position:absolute; top:5px; left:5px; background:rgba(0,0,0,0.5); padding:2px 5px; border-radius:5px; color:white; font-size:1.2rem;">${['▲','◆','●','■'][i]}</div>
+            </button>
+        `).join('');
+    } else {
+        btnHtml = [0,1,2,3].map(i => `
+            <button class="mobile-answer-btn color-${i} ${m.includes(i) ? 'erased' : ''}" onclick="submitAnswer(${i})" ${m.includes(i) ? 'disabled' : ''}></button>
+        `).join('');
+    }
+
     app.innerHTML = `
       <div class="mobile-container">
         
@@ -421,10 +460,7 @@ function mobQuestion() {
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem; height:65vh;">
-            <button class="mobile-answer-btn color-0 ${m.includes(0) ? 'erased' : ''}" onclick="submitAnswer(0)" ${m.includes(0) ? 'disabled' : ''}></button>
-            <button class="mobile-answer-btn color-1 ${m.includes(1) ? 'erased' : ''}" onclick="submitAnswer(1)" ${m.includes(1) ? 'disabled' : ''}></button>
-            <button class="mobile-answer-btn color-2 ${m.includes(2) ? 'erased' : ''}" onclick="submitAnswer(2)" ${m.includes(2) ? 'disabled' : ''}></button>
-            <button class="mobile-answer-btn color-3 ${m.includes(3) ? 'erased' : ''}" onclick="submitAnswer(3)" ${m.includes(3) ? 'disabled' : ''}></button>
+            ${btnHtml}
         </div>
       </div>
     `;
@@ -471,14 +507,14 @@ function mobLeaderboard() {
 }
 
 function mobEnd() {
-    sessionStorage.removeItem('gramsci_session');
+    sessionStorage.removeItem('historia_session');
     app.innerHTML = `
         <div class="mobile-container slide-up">
             <div class="status-wait">
                 <div style="font-size:4rem; margin-bottom:1rem;">🏁</div>
-                <div>Fin del Proyecto Hegemónico</div>
+                <div>Fin de la Gran Guerra</div>
                 <p style="margin-top:1rem; font-size:1.3rem;">Tu puntaje final: <strong style="color:var(--primary);">${localPlayer ? localPlayer.score : 0} Pts</strong></p>
-                <p>Observa la pantalla principal para ver al intelectual supremo de la Guerra de Posiciones.</p>
+                <p>Observa la pantalla principal para ver al imperio vencedor de la Gran Guerra.</p>
             </div>
         </div>
     `;
@@ -499,7 +535,7 @@ window.joinRoom = () => {
     socket.emit('joinRoom', { roomId: code, name, avatar, groupId: group, sessionId }, (res) => {
         if (res.success) {
             localPlayer = res.player;
-            sessionStorage.setItem('gramsci_session', JSON.stringify({roomId: code, sessionId: sessionId}));
+            sessionStorage.setItem('historia_session', JSON.stringify({roomId: code, sessionId: sessionId}));
             render();
         } else {
             alert(res.message || "Error al unirse.");

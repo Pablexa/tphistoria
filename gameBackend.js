@@ -43,9 +43,9 @@ export function setupGameBackend(httpServer) {
             state: 'LOBBY',
             players: {},
             groups: [
-                {id: 1, name: "Imperio Británico"},
+                {id: 1, name: "Reino Unido"},
                 {id: 2, name: "Imperio Alemán"},
-                {id: 3, name: "Imperio Francés"},
+                {id: 3, name: "Francia"},
                 {id: 4, name: "Imperio Austro-Húngaro"},
                 {id: 5, name: "Imperio Ruso"},
                 {id: 6, name: "Imperio Otomano"}
@@ -88,6 +88,12 @@ export function setupGameBackend(httpServer) {
         if (room.state !== 'LOBBY') return callback({ success: false, message: 'La partida ya comenzó.' });
 
         const sid = sessionId || socket.id;
+
+        // Check group limit
+        const playersInGroup = Object.values(room.players).filter(p => Number(p.groupId) === Number(groupId));
+        if (playersInGroup.length >= 6) {
+            return callback({ success: false, message: 'Este imperio ya alcanzó el límite de 6 jugadores. Elige otro.' });
+        }
 
         const newPlayer = {
             id: socket.id,
@@ -238,7 +244,7 @@ export function setupGameBackend(httpServer) {
 
         // Store question data for rejoins (no options yet)
         room.currentQuestionData = { 
-            text: q.texto, category: q.categoria, phase: q.fase 
+            text: q.texto, category: q.categoria, phase: q.fase, tipo: q.tipo 
         };
 
         broadcastRoomUpdate(room.id);
@@ -249,7 +255,7 @@ export function setupGameBackend(httpServer) {
             
             // Now include options
             room.currentQuestionData = {
-                text: q.texto, category: q.categoria, phase: q.fase, options: q.opciones
+                text: q.texto, category: q.categoria, phase: q.fase, tipo: q.tipo, options: q.opciones
             };
             
             broadcastRoomUpdate(room.id);

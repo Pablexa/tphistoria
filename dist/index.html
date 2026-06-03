@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Gran Guerra — Trivia Histórica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #b45309;       /* Marrón dorado — tono bélico/histórico */
+      --primary-light: #d97706;
+      --primary-glow: rgba(180, 83, 9, 0.35);
+      --bg: #080808;
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+      --hover-border: rgba(255,255,255,0.2);
+      --text-main: #f5f0e8;     /* Blanco cálido, como papel viejo */
+      --text-muted: #8a7f72;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Fondo: gradientes cálidos (fuego, guerra, polvo) */
+    .mesh-bg {
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        radial-gradient(ellipse at 10% 60%, rgba(180,83,9,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 10%, rgba(120,53,15,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(87,13,9,0.2) 0%, transparent 55%),
+        var(--bg);
+    }
+
+    /* Viñeta oscura en los bordes */
+    .vignette {
+      position: fixed; inset: 0; z-index: -1;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+    }
+
+    /* Líneas de mapa/cartografía decorativas */
+    .map-lines {
+      position: fixed; inset: 0; z-index: -1; opacity: 0.04;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,220,150,0.5) 0, rgba(255,220,150,0.5) 1px, transparent 1px, transparent 60px),
+        repeating-linear-gradient(90deg, rgba(255,220,150,0.5) 0, rgba(255,220,150,0.5) 1px, transparent 1px, transparent 60px);
+    }
+
+    /* Contenido central */
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+      text-align: center;
+      animation: fadeUp 0.7s ease-out both;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Badge superior */
+    .subject-badge {
+      background: rgba(180,83,9,0.15);
+      color: var(--primary-light);
+      border: 1px solid rgba(180,83,9,0.35);
+      padding: 0.45rem 1.4rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Año histórico decorativo */
+    .year-badge {
+      font-size: 5.5rem;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      background: linear-gradient(135deg, #d97706 0%, #92400e 50%, #78350f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(180,83,9,0.4));
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-main);
+      margin-top: -0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 440px;
+      line-height: 1.6;
+    }
+
+    /* Divider decorativo */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      color: rgba(180,83,9,0.4);
+      font-size: 0.9rem;
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(180,83,9,0.3), transparent);
+    }
+
+    /* Botones */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.1rem 2rem;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    /* HOST — dorado cálido */
+    .btn-host {
+      background: linear-gradient(135deg, #d97706, #92400e);
+      color: #fff8f0;
+      box-shadow: 0 6px 25px rgba(180,83,9,0.35);
+      border: 1px solid rgba(251,191,36,0.2);
+    }
+    .btn-host:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(180,83,9,0.5);
+      filter: brightness(1.1);
+    }
+
+    /* JUGADOR — vidrio oscuro */
+    .btn-player {
+      background: var(--glass-bg);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+    }
+    .btn-player:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: var(--hover-border);
+      transform: translateY(-3px);
+    }
+
+    .divider {
+      display: flex; align-items: center; gap: 1rem;
+      color: var(--text-muted); font-size: 0.82rem; width: 100%;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--glass-border);
+    }
+
+    /* Datos del trabajo */
+    .meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--glass-border);
+      width: 100%;
+      text-align: center;
+    }
+    .meta strong { color: rgba(255,255,255,0.5); }
+  </style>
+</head>
+<body>
+  <div class="mesh-bg"></div>
+  <div class="vignette"></div>
+  <div class="map-lines"></div>
+
+  <div class="content">
+
+    <div class="subject-badge">⚔️ Historia — Trivia Interactiva</div>
+
+    <div>
+      <div class="year-badge">1914</div>
+      <h1>El Imperialismo y<br>La Gran Guerra</h1>
+      <p class="subtitle" style="margin-top: 1rem;">
+        Repaso interactivo sobre el imperialismo europeo, las tensiones internacionales y el estallido de la Primera Guerra Mundial.
+      </p>
+    </div>
+
+    <div class="ornament">✦</div>
+
+    <div class="btn-group">
+      <a href="/game.html?mode=host" class="btn btn-host">
+        🖥️ &nbsp;Iniciar como Host (Proyector)
+      </a>
+
+      <div class="divider">o</div>
+
+      <a href="/game.html?mode=player" class="btn btn-player">
+        📱 &nbsp;Unirse como Jugador
+      </a>
+    </div>
+
+    <p class="meta">
+      <strong>15 preguntas</strong> · Fases de eliminación · Poderes estratégicos<br>
+      Ingresá el <strong>PIN</strong> que muestra el proyector para unirte
+    </p>
+
+  </div>
+</body>
+</html>

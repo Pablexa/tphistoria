@@ -1,0 +1,232 @@
+[
+  {
+    "id": 1,
+    "fase": 1,
+    "categoria": "Consecuencias Económicas",
+    "texto": "¿Cuál fue una de las principales consecuencias económicas de la Segunda Revolución Industrial?",
+    "opciones": [
+      "La disminución de la producción industrial",
+      "La necesidad de buscar materias primas y nuevos mercados",
+      "La desaparición de las fábricas",
+      "El fin de la competencia entre potencias"
+    ],
+    "correcta": 1,
+    "timeLimit": 15,
+    "explicacion": "La Segunda Revolución Industrial generó una enorme expansión de la producción y la tecnología, lo que obligó a las potencias a buscar fuera de Europa las materias primas para sus industrias y los mercados donde vender sus productos manufacturados."
+  },
+  {
+    "id": 2,
+    "fase": 1,
+    "categoria": "Conceptos Clave",
+    "texto": "¿Qué se entiende por imperialismo?",
+    "opciones": [
+      "La unión de varios países en una alianza militar",
+      "La independencia de las colonias",
+      "La política de dominio sobre otros territorios para obtener beneficios económicos y políticos",
+      "El comercio entre países europeos"
+    ],
+    "correcta": 2,
+    "timeLimit": 15,
+    "explicacion": "El imperialismo es la doctrina o acción por la cual un Estado ejerce control político, económico o militar sobre otros territorios, a menudo creando imperios coloniales para explotar sus recursos y consolidar su poder mundial."
+  },
+  {
+    "id": 3,
+    "fase": 1,
+    "categoria": "El Reparto de África",
+    "texto": "¿Cuál fue el objetivo principal de la Conferencia de Berlín (1884-1885)?",
+    "opciones": [
+      "Crear la Triple Entente",
+      "Organizar el reparto de África entre las potencias europeas",
+      "Declarar la guerra al Imperio Otomano",
+      "Firmar la paz entre Alemania y Francia"
+    ],
+    "correcta": 1,
+    "timeLimit": 15,
+    "explicacion": "Convocada por Otto von Bismarck, la Conferencia de Berlín estableció las reglas para la ocupación del continente africano por parte de las potencias imperialistas, desencadenando la 'Carrera por África'."
+  },
+  {
+    "id": 4,
+    "fase": 1,
+    "categoria": "Tensiones Imperialistas",
+    "texto": "¿Por qué Alemania estaba descontenta con el reparto colonial?",
+    "opciones": [
+      "Porque quería abandonar sus colonias",
+      "Porque consideraba que tenía menos colonias que otras potencias como Reino Unido y Francia",
+      "Porque había perdido el control de Rusia",
+      "Porque no participó en la Conferencia de Berlín"
+    ],
+    "correcta": 1,
+    "timeLimit": 15,
+    "explicacion": "Alemania llegó tarde al reparto imperialista porque se unificó recién en 1871. Su descontento ante el dominio británico y francés generó fuertes tensiones y la llevó a reclamar agresivamente 'un lugar bajo el sol'."
+  },
+  {
+    "id": 5,
+    "fase": 1,
+    "categoria": "Justificación Ideológica",
+    "texto": "¿Qué era la llamada 'misión civilizadora'?",
+    "opciones": [
+      "Una justificación utilizada por las potencias para legitimar el imperialismo",
+      "Un acuerdo militar entre Francia y Reino Unido",
+      "Un plan para independizar colonias",
+      "Una organización internacional de ayuda"
+    ],
+    "correcta": 0,
+    "timeLimit": 15,
+    "explicacion": "La 'misión civilizadora' era el argumento eurocéntrico y racista que sostenía que las potencias occidentales tenían el 'deber' de llevar la civilización, la religión y el progreso a los pueblos considerados inferiores o atrasados."
+  },
+  {
+    "id": 6,
+    "fase": 1,
+    "categoria": "Consecuencias Políticas",
+    "texto": "¿Cuál fue una consecuencia de la competencia imperialista entre las potencias?",
+    "opciones": [
+      "La desaparición de los conflictos internacionales",
+      "El aumento de las rivalidades y la desconfianza",
+      "La reducción de los ejércitos europeos",
+      "La unificación política de Europa"
+    ],
+    "correcta": 1,
+    "timeLimit": 15,
+    "explicacion": "La disputa por obtener más colonias, recursos y prestigio internacional incrementó las fricciones diplomáticas y la desconfianza, preparando el terreno para el estallido de la Gran Guerra."
+  },
+  {
+    "id": 7,
+    "fase": 1,
+    "categoria": "Paz Armada",
+    "texto": "¿Qué caracterizó a la carrera armamentista previa a la Primera Guerra Mundial?",
+    "opciones": [
+      "La reducción de la producción de armas",
+      "La creación de colonias en África",
+      "El aumento de ejércitos y armamentos por parte de las potencias",
+      "El fin de las rivalidades europeas"
+    ],
+    "correcta": 2,
+    "timeLimit": 15,
+    "explicacion": "Durante el período conocido como 'Paz Armada', las potencias invirtieron fuertemente en el desarrollo tecnológico militar, aumentaron el tamaño de sus ejércitos e incrementaron sus flotas, preparándose para una guerra inminente."
+  },
+  {
+    "id": 8,
+    "fase": 1,
+    "categoria": "Zonas de Conflicto",
+    "texto": "¿Por qué los Balcanes eran una región conflictiva?",
+    "opciones": [
+      "Porque estaban aislados del resto de Europa",
+      "Porque allí chocaban los intereses de distintas potencias y nacionalidades",
+      "Porque pertenecían totalmente a Alemania",
+      "Porque no existían movimientos nacionalistas"
+    ],
+    "correcta": 1,
+    "timeLimit": 15,
+    "explicacion": "Los Balcanes eran el 'polvorín de Europa' debido a las disputas entre los imperios Austro-Húngaro, Ruso y Otomano por el control de la región, sumado a los fuertes nacionalismos locales (como el serbio)."
+  },
+  {
+    "id": 9,
+    "fase": 1,
+    "categoria": "Diplomacia y Alianzas",
+    "texto": "¿Cuál era el principal problema de las alianzas militares?",
+    "opciones": [
+      "Que impedían cualquier cooperación entre países",
+      "Que reducían el poder militar de las potencias",
+      "Que podían transformar un conflicto local en una guerra internacional",
+      "Que eliminaban las tensiones diplomáticas"
+    ],
+    "correcta": 2,
+    "timeLimit": 15,
+    "explicacion": "El sistema de alianzas (Triple Entente y Triple Alianza) obligaba a los países a defender a sus aliados. Esto causó que una disputa regional entre Austria-Hungría y Serbia arrastrara a toda Europa a la guerra."
+  },
+  {
+    "id": 10,
+    "fase": 1,
+    "categoria": "El Detonante",
+    "texto": "¿Por qué el atentado de Sarajevo desencadenó una guerra mundial?",
+    "opciones": [
+      "Porque fue la única causa de la guerra",
+      "Porque activó las alianzas y tensiones acumuladas durante años",
+      "Porque Serbia ya había invadido Alemania",
+      "Porque puso fin al imperialismo europeo"
+    ],
+    "correcta": 1,
+    "timeLimit": 15,
+    "explicacion": "El asesinato del archiduque Francisco Fernando fue la chispa que encendió el polvorín. Aunque fue un evento puntual, puso en marcha el complejo sistema de alianzas secretas y defensivas pactadas durante la Paz Armada."
+  },
+  {
+    "id": 11,
+    "fase": 2,
+    "tipo": "imagen",
+    "categoria": "FASE FINAL — Conceptos Visuales",
+    "texto": "¿Cuál imagen representa mejor la palabra 'Imperialismo'?",
+    "opciones": [
+      "/imagenes_de_preguntas/pregunta1/correcta1.jpg",
+      "/imagenes_de_preguntas/pregunta1/incorrecta.jpg",
+      "/imagenes_de_preguntas/pregunta1/incorrecta2.jpg",
+      "/imagenes_de_preguntas/pregunta1/incorrecta3.jpg"
+    ],
+    "correcta": 0,
+    "timeLimit": 20,
+    "explicacion": "El Imperialismo se ilustra a menudo mediante un país poderoso (la metrópoli) que domina y extrae recursos de colonias ubicadas en otros continentes."
+  },
+  {
+    "id": 12,
+    "fase": 2,
+    "tipo": "imagen",
+    "categoria": "FASE FINAL — Conceptos Visuales",
+    "texto": "¿Cuál imagen representa mejor la palabra 'Nacionalismo'?",
+    "opciones": [
+      "/imagenes_de_preguntas/pregunta2/correcta2.jpg",
+      "/imagenes_de_preguntas/pregunta2/incorrecta.jpg",
+      "/imagenes_de_preguntas/pregunta2/incorrecta2.jpg",
+      "/imagenes_de_preguntas/pregunta2/incorrecta3.jpg"
+    ],
+    "correcta": 0,
+    "timeLimit": 20,
+    "explicacion": "El nacionalismo se manifiesta visualmente en la exaltación de los símbolos patrios, como la bandera, y el orgullo de los ciudadanos por su propia nación."
+  },
+  {
+    "id": 13,
+    "fase": 2,
+    "tipo": "imagen",
+    "categoria": "FASE FINAL — Conceptos Visuales",
+    "texto": "¿Cuál imagen representa mejor la palabra 'Alianza'?",
+    "opciones": [
+      "/imagenes_de_preguntas/pregunta3/correcta3.jpg",
+      "/imagenes_de_preguntas/pregunta3/incorrecta.jpg",
+      "/imagenes_de_preguntas/pregunta3/incorrecta2.jpg",
+      "/imagenes_de_preguntas/pregunta3/incorrecta3.jpg"
+    ],
+    "correcta": 0,
+    "timeLimit": 20,
+    "explicacion": "Una alianza suele representarse a través del apretón de manos o la firma de acuerdos entre líderes de distintos países, comprometiéndose a brindarse apoyo mutuo."
+  },
+  {
+    "id": 14,
+    "fase": 2,
+    "tipo": "imagen",
+    "categoria": "FASE FINAL — Conceptos Visuales",
+    "texto": "¿Cuál imagen representa mejor el concepto 'Carrera armamentista'?",
+    "opciones": [
+      "/imagenes_de_preguntas/pregunta4/correcta4.jpg",
+      "/imagenes_de_preguntas/pregunta4/incorrecta.jpg",
+      "/imagenes_de_preguntas/pregunta4/incorrecta2.jpg",
+      "/imagenes_de_preguntas/pregunta4/incorrecta3.jpg"
+    ],
+    "correcta": 0,
+    "timeLimit": 20,
+    "explicacion": "La carrera armamentista implicó un enorme desarrollo bélico, en especial la construcción frenética de barcos de guerra y acorazados entre las potencias, como Alemania y el Reino Unido."
+  },
+  {
+    "id": 15,
+    "fase": 2,
+    "tipo": "imagen",
+    "categoria": "FASE FINAL — Conceptos Visuales",
+    "texto": "¿Cuál imagen representa mejor la palabra 'Colonias'?",
+    "opciones": [
+      "/imagenes_de_preguntas/pregunta5/correcta5.jpg",
+      "/imagenes_de_preguntas/pregunta5/incorrecta.jpg",
+      "/imagenes_de_preguntas/pregunta5/incorrecta2.jpg",
+      "/imagenes_de_preguntas/pregunta5/incorrecta3.jpg"
+    ],
+    "correcta": 0,
+    "timeLimit": 20,
+    "explicacion": "Las colonias suelen mostrarse en los mapas con el mismo color que la metrópoli que las domina, evidenciando la enorme expansión territorial de los imperios europeos."
+  }
+]
